@@ -1,4 +1,5 @@
-Super nodes are nodes with ports, open to the internet.
+Super nodes are users, that have ports, open to the internet.
+They forward their listen ports to firewalled Skype users, to enable them communicating.
 Any user can become a super node (and can not prevent it then).
 
 == Default Super Nodes (DSNs) ==
