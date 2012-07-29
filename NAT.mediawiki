@@ -1,0 +1,15 @@
+How does Skype solve the problem of firewalled clients ?
+* [https://support.skype.com/en-us/faq/FA148/which-ports-need-to-be-open-to-use-skype]
+
+ Skype requires unrestricted outgoing TCP access to:
+ All destination ports above 1024 (recommended)
+ or
+ Ports 80 and 443
+
+ When you install Skype, a port above 1024 is chosen at random as the port for incoming connections
+
+== Native Address Translation ==
+* UPnP
+** Simple Service Discovery Protocol to find UPnP devices
+* NAT-PMP
+** to get an external UDP port forwarded to the client machine by the router
