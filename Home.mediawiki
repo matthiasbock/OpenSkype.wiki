@@ -23,3 +23,5 @@ Let's do a little bit of analysis!
 * [[Apps]]
 * [[Pricelist]]
 * [[Facebook]]
+* [[Google]]
+* [[MSN]]
