@@ -4,3 +4,10 @@
  1024 bit RSA to negotiate symmetric AES keys.
  User public keys are certified by the Skype server at login
  using 1536 or 2048-bit RSA certificates.
+
+This would mean, that every user has it's own private key.
+If the key generation algorithm is reliable,
+the key strength is high enough and the key is protected,
+one could actually consider Skype secure.
+However, the opposite was reported,
+so at least one of these points is not given.
