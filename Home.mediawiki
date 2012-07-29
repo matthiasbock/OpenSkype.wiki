@@ -1,12 +1,4 @@
-Okay, installed, it works. Very nice! But is it secure ?
-Obviously not, governmental institutions are capable of capturing sessions.
-Does this mean, that in principal anyone could capture a session ?
-
-Let's do a little bit of analysis!
-
-Collaborators welcome!
-
-== Links ==
+== Literature ==
 * [http://www.mjalali.com/blog/?p=10]
 
 == VoIP ==
