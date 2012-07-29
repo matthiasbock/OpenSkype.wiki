@@ -22,6 +22,8 @@ Let's do a little bit of analysis!
 ** [[Buddy List]]
 * [[Apps]]
 * [[Pricelist]]
+
+== Skype interacts with ==
 * [[Facebook]]
 * [[Google]]
 * [[MSN]]
