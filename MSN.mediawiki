@@ -1,0 +1,10 @@
+== Microsoft Developer Network ==
+
+Skype at least retrieves advertising from MSN.
+
+Communication with:
+* aidps.atdmt.com = aidps.msn.com
+* c.msn.com
+* ads1.msads.net
+* ads2.msads.net
+* rad.msn.com
