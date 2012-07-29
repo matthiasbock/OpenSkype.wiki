@@ -20,7 +20,9 @@ Let's do a little bit of analysis!
 == Skype ==
 * [[Login]]
 ** [[Buddy List]]
+* [[Assets]]
 * [[Apps]]
+* [[API]]
 * [[Pricelist]]
 
 == Skype interacts with ==
