@@ -1,6 +1,8 @@
-== iLBC ==
+== iLBC - Internet Low Bitrate Codec ==
+* http://en.wikipedia.org/wiki/Internet_Low_Bitrate_Codec
 
-== iSAC ==
+== iSAC - Internet Speech Audio Codec==
+* http://en.wikipedia.org/wiki/Internet_Speech_Audio_Codec
 
 == iPCM ==
 
