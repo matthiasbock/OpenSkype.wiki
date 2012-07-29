@@ -1,0 +1,14 @@
+* Skype requests a list at startup
+* from within Germany: GET http://pricelist.skype.com/destinations/1.0//EUR/de/xml/
+* the request includes a cookie
+
+ SC=CC=
+ CCY=
+ LC=de
+ TM=...
+ TS=...
+ TZ=
+ VER=0/5.5.0.117/0
+
+ s_vi=...
+ s_vsn_skypeallprod_1=...
