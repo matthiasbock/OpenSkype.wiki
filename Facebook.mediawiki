@@ -1,0 +1,1 @@
+At startup Skype automatically connectes to Facebook and requests/exchanges a lot of data via https.
