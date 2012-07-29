@@ -1,0 +1,6 @@
+Super nodes are nodes with ports, open to the internet.
+Any user can become a super node (and can not prevent it then).
+
+== Default Super Nodes (DSNs) ==
+* 7 default nodes, maintained by Skype, listening on UDP port 33033
+* ''dsn1.d.skype.net'' ...
