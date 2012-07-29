@@ -7,18 +7,18 @@ Let's do a little bit of analysis!
 == Links ==
 * [http://www.mjalali.com/blog/?p=10]
 
-== VoIP technology ==
-* [[DSN]]
+== VoIP ==
 * [[NAT]]
 * [[STUN]]
 * [[Codecs]]
 * [[Encryption]]
 
-== VoIP network ==
-* nodes
-* [[super nodes]]
+== Network ==
+* [[Nodes]]
+* [[Super Nodes]]
 
-== Skype specific ==
-* [[Versions]]
-* [[Pricelist]]
+== Skype ==
 * [[Login]]
+** [[Buddy List]]
+* [[Apps]]
+* [[Pricelist]]
