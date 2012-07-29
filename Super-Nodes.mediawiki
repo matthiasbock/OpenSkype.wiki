@@ -2,6 +2,9 @@ Super nodes are users, that have ports, open to the internet.
 They forward their listen ports to firewalled Skype users, to enable them communicating.
 Any user can become a super node (and can not prevent it then).
 
+<img src="http://www.mjalali.com/blog/Skype/skype.jpg"/>
+Image by [http://www.mjalali.com/blog/?p=10 Mohammad Jalali]
+
 == Default Super Nodes (DSNs) ==
 * 7 default nodes, maintained by Skype, listening on UDP port 33033
 * ''dsn1.d.skype.net'' ...
