@@ -1,2 +1,7 @@
+== Session Traversal Utilities for NAT ==
 <img src="http://upload.wikimedia.org/wikipedia/commons/thumb/6/63/STUN_Algorithm3.svg/700px-STUN_Algorithm3.svg.png"/>
 Image by [http://commons.wikimedia.org/wiki/File:STUN_Algorithm3.svg Christoph Sommer]
+
+== Skype's STUN queries ==
+At startup Skype queries several servers via UDP.
+The list of servers is (probably) requested and received at startup from one of the [[Super Nodes|Default Super Nodes]].
