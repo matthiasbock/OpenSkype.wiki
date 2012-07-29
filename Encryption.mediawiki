@@ -1,4 +1,6 @@
 == [http://www.mjalali.com/blog/?p=10] ==
 
- Skype uses 256-bit AES (Advanced Encryption Standard) encryption and 1024 bit RSA to negotiate symmetric AES keys.
- User public keys are certified by the Skype server at login using 1536 or 2048-bit RSA certificates.
+ Skype uses 256-bit AES (Advanced Encryption Standard) encryption and
+ 1024 bit RSA to negotiate symmetric AES keys.
+ User public keys are certified by the Skype server at login
+ using 1536 or 2048-bit RSA certificates.
