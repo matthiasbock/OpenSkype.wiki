@@ -12,6 +12,7 @@ Let's do a little bit of analysis!
 * [[NAT]]
 * [[STUN]]
 * [[Codecs]]
+* [[Encryption]]
 
 == Skype specific ==
 * [[Versions]]
