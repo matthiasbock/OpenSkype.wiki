@@ -4,6 +4,8 @@ Does this mean, that in principal anyone could capture a session ?
 
 Let's do a little bit of analysis!
 
+Collaborators welcome!
+
 == Links ==
 * [http://www.mjalali.com/blog/?p=10]
 
