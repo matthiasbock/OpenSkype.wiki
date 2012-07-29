@@ -5,12 +5,13 @@ Does this mean, that in principal anyone could capture a session ?
 Let's do a little bit of analysis!
 
 == Links ==
-* http://www.mjalali.com/blog/?p=10
+* [http://www.mjalali.com/blog/?p=10]
 
 == VoIP technology ==
 * [[DSN]]
 * [[NAT]]
 * [[STUN]]
+* [[Codecs]]
 
 == Skype specific ==
 * [[Versions]]
