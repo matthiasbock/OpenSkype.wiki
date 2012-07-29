@@ -1,0 +1,2 @@
+At startup a list is retrieved from ''apps.skype.com'':
+* GET https://apps.skype.com/...?
