@@ -1,21 +1,17 @@
 Communication from one Skype client to another can occur via Skype UDP,
-which is a proprietary network protocol that comes as data payload of UDP over IP.
+which is a proprietary network protocol that is received as payload of UDP over IP.
 
-It's a Start-of-Message-type protocol (SoM),
-meaning the beginning of the payload
-determines, what kind of a message follows.
+== Start of Message (SoM) ==
+* 16 bit little-endian sequence number
+* 08 bit message type
 
-== SoM ==
-* payload starts with a 16-bit little-endian sequence number
-* 4 bits zero
-* 4 bits message type
-
-== Message Types ==
-* Enc
-* Frag
-* Ack
+== Possible message types ==
+* OK (Ack)
 * Err (NAck)
-* Forward
+* payload
+* payload fragment
+* payload forward
+* payload resend
 
 == Literature ==
 * [http://www.blackhat.com/presentations/bh-europe-06/bh-eu-06-biondi/bh-eu-06-biondi-up.pdf ''Silver Needle in the Skype''. Philippe Biondi, Fabrice Desclaux. 2006.]
