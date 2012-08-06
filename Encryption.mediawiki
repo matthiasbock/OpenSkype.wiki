@@ -11,3 +11,14 @@ the key strength is high enough and the key is protected,
 one could actually consider Skype secure.
 However, the opposite was reported,
 so at least one of these points is not given.
+
+== [http://www.reddit.com/r/technology/comments/cn4gn/skypes_obfuscated_rc4_algorithm_was_leaked_so_its/] ==
+
+ It is not all security by obscurity of course. There is plenty of good
+ cryptography in Skype. Most of it is implemented properly too. There are
+ seven types of communication encryption in Skype: its servers use AES-256,
+ the supernodes and clients use three types of RC4 encryption - the old TCP RC4,
+ the old UDP RC4 and the new DH-384 based TCP RC4, while the clients also
+ use AES-256 on top of RC4. It all is quite complicated, but we’ve mastered
+ it all. If you want to know more, come to Berlin for 27C3 to hear all the
+ juicy details on how to use this function to decrypt Skype traffic.
