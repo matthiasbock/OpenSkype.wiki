@@ -11,3 +11,11 @@ determines, what kind of a message follows.
 * 4 bits message type
 
 == Message Types ==
+* Enc
+* Frag
+* Ack
+* Err (NAck)
+* Forward
+
+== Literature ==
+* Silver Needle in the Skype
