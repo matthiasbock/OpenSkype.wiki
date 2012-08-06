@@ -33,6 +33,8 @@ The external source IP is unknown when sending the first packet.
 Accordingly the target node responds with an error message,
 that includes the external IP of the sender.
 
+== Command (inside payload) ==
+
 == error message (NAck) ==
 * 4 bytes src IP
 * 4 bytes dst IP
