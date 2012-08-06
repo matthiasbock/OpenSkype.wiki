@@ -15,5 +15,23 @@ which is a proprietary network protocol that is received as payload of UDP over 
 * payload forward
 * payload resend
 
+== payload ==
+* 4 byte IV
+* 4 byte CRC32
+* remaining bytes: data
+
+=== payload obfuscation ===
+Data is obfuscated using RC4.
+It can not be named an encryption, since the key is derived from packet parameters:
+* (external) source IP
+* (external) destination IP
+* the SoM's sequence number
+* the IV
+So the purpose of this is just obfuscation to complicate understanding of the protocol, not security.
+
+The external source IP is unknown when sending the first packet.
+Accordingly the target node responds with an error message,
+that includes the external IP of the sender.
+
 == Literature ==
 * [http://www.blackhat.com/presentations/bh-europe-06/bh-eu-06-biondi/bh-eu-06-biondi-up.pdf ''Silver Needle in the Skype''. Philippe Biondi, Fabrice Desclaux. 2006.]
