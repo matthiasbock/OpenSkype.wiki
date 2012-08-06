@@ -33,3 +33,4 @@
 * [http://dl.acm.org/citation.cfm?id=1612311 ''A Real-Time Algorithm for Skype Traffic Detection and Classification''. Adami, Callegari, Giordano, Pagano, Pepe. 2009.]
 * [http://www.mjalali.com/blog/?p=10 ''Skype 101 - Skype Architecture - Work in Progress''. Jalali. 2009.]
 * [http://www.telematica.polito.it/mellia/papers/skype_compnet08.pdf ''Understanding Skype signaling''. Rossi. 2008]
+* [http://en.wikipedia.org/wiki/Skype_security]
