@@ -3,11 +3,12 @@ which is a proprietary network protocol that is received as payload of UDP over 
 
 == Start of Message (SoM) ==
 * 16 bit little-endian sequence number
-* 08 bit message type
+*  8 bit message type
 
 == Possible message types ==
 * OK (Ack)
 * Err (NAck)
+ 0x77
 * payload
 * payload fragment
 * payload forward
