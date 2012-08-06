@@ -18,4 +18,4 @@ determines, what kind of a message follows.
 * Forward
 
 == Literature ==
-* Silver Needle in the Skype
+* [http://www.blackhat.com/presentations/bh-europe-06/bh-eu-06-biondi/bh-eu-06-biondi-up.pdf ''Silver Needle in the Skype''. Philippe Biondi, Fabrice Desclaux. 2006.]
