@@ -10,14 +10,14 @@
 
 == Skype functionalities ==
 * [[Login]]
-** [[Buddy List]]
+** Buddy List
 * [[Assets]]
 * [[Apps]]
 * [[API]]
 * [[Pricelist]]
 
 == Traffic ==
-* [[Skype UDP Probe Format]]
+* [[Skype's UDP Format]]
 * TCP Supernode Handshake
 * TCP Authentication
 
