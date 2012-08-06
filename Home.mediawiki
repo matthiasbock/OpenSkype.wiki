@@ -8,13 +8,18 @@
 * [[Nodes]]
 * [[Super Nodes]]
 
-== Skype ==
+== Skype functionalities ==
 * [[Login]]
 ** [[Buddy List]]
 * [[Assets]]
 * [[Apps]]
 * [[API]]
 * [[Pricelist]]
+
+== Traffic ==
+* [[Skype UDP Probe Format]]
+* TCP Supernode Handshake
+* TCP Authentication
 
 == Skype interacts with ==
 * [[Facebook]]
