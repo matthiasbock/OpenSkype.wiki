@@ -20,22 +20,20 @@ which is a proprietary network protocol that is received as payload of UDP over 
  0x63
 
 == payload ==
-* 4 byte IV
+* 4 byte RC4 key initial value (random seed)
 * 4 byte CRC32
 * remaining bytes: data
 
 === payload obfuscation ===
-Data is obfuscated using RC4.
+Data is obfuscated using RC4 (bitwise XOR).
 It can not be named an encryption, since the key is derived from packet parameters:
 * (external) source IP
 * (external) destination IP
 * the SoM's sequence number
-* the IV
+* the RC4 seed
 So the purpose of this is just obfuscation to complicate understanding of the protocol, not security.
 
-The external source IP is unknown when sending the first packet.
-Accordingly the target node responds with an error message,
-that includes the external IP of the sender.
+=== How is the RC4 key derived (expanded) from the packet ? ===
 
 == Command (inside payload) ==
 
