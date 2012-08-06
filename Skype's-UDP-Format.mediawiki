@@ -8,6 +8,7 @@ which is a proprietary network protocol that is received as payload of UDP over 
 == Possible message types ==
 * OK (Ack)
 * Err (NAck)
+ 0x07
  0x77
 * payload
  0x02
