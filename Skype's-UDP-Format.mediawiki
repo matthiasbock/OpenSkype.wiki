@@ -33,5 +33,9 @@ The external source IP is unknown when sending the first packet.
 Accordingly the target node responds with an error message,
 that includes the external IP of the sender.
 
+== error message (NAck) ==
+* 4 bytes src IP
+* 4 bytes dst IP
+
 == Literature ==
 * [http://www.blackhat.com/presentations/bh-europe-06/bh-eu-06-biondi/bh-eu-06-biondi-up.pdf ''Silver Needle in the Skype''. Philippe Biondi, Fabrice Desclaux. 2006.]
