@@ -1,0 +1,13 @@
+Communication from one Skype client to another can occur via Skype UDP,
+which is a proprietary network protocol that comes as data payload of UDP over IP.
+
+It's a Start-of-Message-type protocol (SoM),
+meaning the beginning of the payload
+determines, what kind of a message follows.
+
+== SoM ==
+* payload starts with a 16-bit little-endian sequence number
+* 4 bits zero
+* 4 bits message type
+
+== Message Types ==
