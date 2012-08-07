@@ -20,7 +20,7 @@ which is a proprietary network protocol that is received as payload of UDP over 
  0x23
  0x63
 
-== payload ==
+== message type "payload" ==
 * 4 byte RC4 key initial value (random seed)
 * 4 byte CRC32
 * remaining bytes: data
@@ -43,7 +43,7 @@ So the purpose of this is just obfuscation to complicate understanding of the pr
 
 == Command (inside payload) ==
 
-== error message (NAck) ==
+== message type "error message (NAck)" ==
 * 4 bytes src IP
 * 4 bytes dst IP
 
