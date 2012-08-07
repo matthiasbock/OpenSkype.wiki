@@ -34,6 +34,9 @@ It can not be named an encryption, since the key is derived from packet paramete
 So the purpose of this is just obfuscation to complicate understanding of the protocol, not security.
 
 === How is the RC4 key derived (expanded) from the packet ? ===
+* seed (4 bytes) is taken
+* and magically transformed into a 80 bytes key
+* which is used for obfuscation and de-obfuscation
 
 == Command (inside payload) ==
 
