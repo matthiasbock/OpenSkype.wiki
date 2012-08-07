@@ -31,7 +31,7 @@ which is a proprietary network protocol that is received as payload of UDP over 
 
 == message type "payload" ==
 * 4 byte RC4 key initial value (random seed)
-* 4 byte Skype-CRC32
+* 4 byte Skype-CRC32 of the unencrypted data
 * remaining bytes: data
 
 === payload obfuscation ===
