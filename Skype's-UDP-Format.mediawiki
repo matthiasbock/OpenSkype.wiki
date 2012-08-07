@@ -10,6 +10,7 @@ which is a proprietary network protocol that is received as payload of UDP over 
 * OK (Ack)
 * Err (NAck)
  0x07
+ 0x47
  0x77
 * payload
  0x02
