@@ -88,15 +88,17 @@ got    CRC: e5f3eb82
 == message type "crc error" ==
 * 4 bytes original sender's external IP
 * 4 bytes unknown
-** expected CRC? or some error code?
-** these 4 bytes are always identical with first 4 payload bytes of the following payload resend packet
-** so they are probably the Skype-CRC value, that would have been expected on the other side
-** or they somehow "describe" the packet, to the other side wants the client to resend?
+** these 4 bytes are always identical with 4 bytes in the following resend packet
+** expected CRC ?
+** some error code ?
+** a new seed for the resend ?
+** a salt ?
 
 == message type "resend" ==
-* 1 byte probably resend number (usually 0x01)
-* 4 bytes error code? see above: message type "crc error"
-* 4 bytes (fresh) RC4 seed
+* 1 byte probably resend number (usually 0x01)?
+* 4 bytes error code? see above: message type "crc error"??
+* 4 bytes (fresh) RC4 seed??
+** why do we need two 4-byte fields now (only one in the original packet) ?
 * 4 bytes Skype-CRC of the plaintext
 
 == message type "voice call" ==
