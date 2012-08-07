@@ -36,9 +36,9 @@ So the purpose of this is just obfuscation to complicate understanding of the pr
 
 === How is the RC4 key derived (expanded) from the packet ? ===
 * seed (4 bytes) is taken
-* and magically transformed into a 80 bytes key
-* which is used for obfuscation and de-obfuscation
-* O'Neill presented an algorithm for expansion of the key, but it's far too complicated
+* and magically transformed into a 80 bytes key, using the [http://en.wikipedia.org/wiki/DeLorean_time_machine Flux Capacitor]
+* the 80-bytes key is used for obfuscation and de-obfuscation
+* O'Neil presented an algorithm for expansion of the key, but it's quite complicated
 * 32 80-byte bitmasks should do the job, but how do these masks look like?
 
 === Skype-CRC32 ===
