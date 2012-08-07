@@ -22,7 +22,7 @@ which is a proprietary network protocol that is received as payload of UDP over 
 
 == message type "payload" ==
 * 4 byte RC4 key initial value (random seed)
-* 4 byte CRC32
+* 4 byte Skype-CRC32
 * remaining bytes: data
 
 === payload obfuscation ===
@@ -40,6 +40,10 @@ So the purpose of this is just obfuscation to complicate understanding of the pr
 * which is used for obfuscation and de-obfuscation
 * O'Neill presented an algorithm for expansion of the key, but it's far too complicated
 * 32 80-byte bitmasks should do the job, but how do these masks look like?
+
+=== Skype-CRC32 ===
+* a little different from CRC32
+* see [http://blog.runtux.com/2010/10/06/176/]
 
 == Command (inside payload) ==
 
