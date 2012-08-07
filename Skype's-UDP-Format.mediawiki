@@ -41,7 +41,7 @@ So the purpose of this is just obfuscation to complicate understanding of the pr
 * O'Neil presented an algorithm for expansion of the key
 ** [https://github.com/matthiasbock/OpenSkype/blob/master/skype_rc4.c skype_rc4.c]
 * Schlatterbeck provided a Python binding for it
-** [https://github.com/matthiasbock/OpenSkype/blob/master/skype_rc4.py skype_rc4.py]
+** [https://github.com/matthiasbock/OpenSkype/blob/master/FluxCapacitor.py FluxCapacitor.py]
 ** in order to use it, you need to compile O'Neil's algorithm
  make
 ** and install a libpcap Python library
@@ -71,7 +71,7 @@ got    CRC: e5f3eb82
 === Skype-CRC32 ===
 * a little different from CRC32
 * see [http://blog.runtux.com/2010/10/06/176/]
-* also implemented by Schlatterbeck in [https://github.com/matthiasbock/OpenSkype/blob/master/skype_rc4.py skype_rc4.py]
+* also implemented by Schlatterbeck in [https://github.com/matthiasbock/OpenSkype/blob/master/FluxCapacitor.py FluxCapacitor.py]
 
 == Command (inside payload) ==
 
