@@ -2,25 +2,25 @@ Communication from one Skype client to another can occur via Skype UDP,
 which is a proprietary network protocol that is received as payload of UDP over IP.
 
 == Start of Message (SoM) ==
-* 16 bit little-endian sequence number
-* 4 bit unknown?
+* 20 bit sequence number
 * 4 bit message type
 
 == Possible message types ==
-* OK (Ack)
-* Err (NAck)
- 0x07
- 0x77
-* external IP info
- 0x47
-* payload
- 0x02
+* payload (Ack)
+ 0x2
 * payload fragment
 * payload forward
 * payload resend
- 0x13
- 0x23
- 0x63
+ 0x3
+* unknown
+ 0x5
+* crc error (NAck)
+ 0x7
+* voice call
+ 0xd
+* unknown
+ 0xf
+
 
 == message type "payload" ==
 * 4 byte RC4 key initial value (random seed)
@@ -75,18 +75,18 @@ got    CRC: e5f3eb82
 * see [http://blog.runtux.com/2010/10/06/176/]
 * also implemented by Schlatterbeck in [https://github.com/matthiasbock/OpenSkype/blob/master/FluxCapacitor.py FluxCapacitor.py]
 
-== Command (inside payload) ==
+=== commands inside the payload ===
+...
 
-== message type "error message (NAck)" ==
-* 4 bytes src IP
-* 4 bytes dst IP
-
-== message type "external IP info" ==
+== message type "crc error" ==
 * 4 bytes original sender's external IP
-* 4 bytes CRC?
+* 4 bytes unknown
+** expected CRC? or some error code?
 ** these 4 bytes are always identical with first 4 payload bytes of the following payload resend packet
 ** so they are probably the Skype-CRC value, that would have been expected on the other side
-** or they somehow "describe" the packet, to the other side wants the client to resend
+** or they somehow "describe" the packet, to the other side wants the client to resend?
+
+== message type "voice call" ==
 
 == Literature ==
 * [http://www.runtux.com/files/download/skype.4.pdf ''Skype and the Flux-Capacitor''. Dr. Ralf Schlatterbeck. 2010]
