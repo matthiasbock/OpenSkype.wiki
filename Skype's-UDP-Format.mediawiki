@@ -3,7 +3,8 @@ which is a proprietary network protocol that is received as payload of UDP over 
 
 == Start of Message (SoM) ==
 * 16 bit little-endian sequence number
-*  8 bit message type
+* 4 bit unknown?
+* 4 bit message type
 
 == Possible message types ==
 * OK (Ack)
