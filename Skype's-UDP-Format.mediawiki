@@ -12,7 +12,7 @@ which is a proprietary network protocol that is received as payload of UDP over 
 * payload forward
 * payload resend
  0x3
-* unknown
+* unknown (user busy?)
  0x5
 * crc error (NAck)
  0x7
