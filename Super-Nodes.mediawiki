@@ -6,5 +6,7 @@ Any user can become a super node (and can not prevent it then).
 Image by [http://www.mjalali.com/blog/?p=10 Mohammad Jalali]
 
 == Default Super Nodes (DSNs) ==
-* 7 default nodes, maintained by Skype, listening on UDP port 33033
+* default nodes, maintained by Skype (Microsoft)
+* the login servers are listening on UDP port 33033 ?
 * ''dsn1.d.skype.net'' ...
+* ''dsn12.d.skype.net'' ! so there's more than seven of them now
