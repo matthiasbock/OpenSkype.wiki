@@ -2,8 +2,15 @@ Communication from one Skype client to another can occur via Skype UDP,
 which is a proprietary network protocol that is received as payload of UDP over IP.
 
 == Start of Message (SoM) ==
-* 20 bit sequence number
+* 20 bit message topic id
 * 4 bit message type
+
+== Message topic ==
+* every node has an internal topic counter
+* every request gets it's own topic id
+* clients increment the topic counter by +0x20
+* supernodes increment the topic counter by +0x10
+* the ids inbetween leave space for further negotiation on a topic, e.g. crc error response has an increment of +0x05 or +0x06, the corresponding resend is +0x01 or +0x02 (-0x04 or -0x05 relative to the error message)
 
 == Possible message types ==
 * payload (Ack)
