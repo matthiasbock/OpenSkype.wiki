@@ -38,6 +38,8 @@ So the purpose of this is just obfuscation to complicate understanding of the pr
 * seed (4 bytes) is taken
 * and magically transformed into a 80 bytes key
 * which is used for obfuscation and de-obfuscation
+* O'Neill presented an algorithm for expansion of the key, but it's far too complicated
+* 32 80-byte bitmasks should do the job, but how do these masks look like?
 
 == Command (inside payload) ==
 
