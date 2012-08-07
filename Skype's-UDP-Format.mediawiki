@@ -10,8 +10,9 @@ which is a proprietary network protocol that is received as payload of UDP over 
 * OK (Ack)
 * Err (NAck)
  0x07
- 0x47
  0x77
+* external IP info
+ 0x47
 * payload
  0x02
 * payload fragment
@@ -79,6 +80,10 @@ got    CRC: e5f3eb82
 == message type "error message (NAck)" ==
 * 4 bytes src IP
 * 4 bytes dst IP
+
+== message type "external IP info" ==
+* 4 bytes original sender's external IP
+* 4 bytes unknown
 
 == Literature ==
 * [http://www.runtux.com/files/download/skype.4.pdf ''Skype and the Flux-Capacitor''. Dr. Ralf Schlatterbeck. 2010]
