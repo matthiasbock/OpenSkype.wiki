@@ -6,7 +6,8 @@ Any user can become a super node (and can not prevent it then).
 Image by [http://www.mjalali.com/blog/?p=10 Mohammad Jalali]
 
 == Default Super Nodes (DSNs) ==
-* default nodes, maintained by Skype (Microsoft)
+* default nodes, maintained by Skype (Microsoft?)
 * the login servers are listening on UDP port 33033 ?
 * ''dsn1.d.skype.net'' ...
 * ''dsn12.d.skype.net'' ! so there's more than seven of them now
+* furthermore it seems - although originally a peer-to-peer like distributed structure was used - nowadays Microsoft is holding all super nodes
