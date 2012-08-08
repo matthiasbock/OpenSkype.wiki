@@ -21,9 +21,9 @@ which is a proprietary network protocol that is received as payload of UDP over 
  0x3
 * NAT info
  0x5
-* crc error (NAck)
+* NAT info + request to resend ("crc error")
  0x7
-* voice call
+* audio stream
  0xd
 * unknown
  0xf
@@ -96,9 +96,9 @@ got    CRC: e5f3eb82
 == message type "NAT info" ==
 * 4 bytes original sender's external IP
 * 4 bytes unknown
-* -> like "CRC error", but only informational, no resend is requested
+* -> like below, but only informational, no resend is requested
 
-== message type "crc error" ==
+== message type "NAT info + request to resend" ==
 * 4 bytes original sender's external IP
 * 4 bytes unknown
 ** these 4 bytes are always identical with 4 bytes in the following resend packet
@@ -116,7 +116,7 @@ got    CRC: e5f3eb82
 ** why do we need two 4-byte fields now (only one in the original packet) ?
 * 4 bytes Skype-CRC of the plaintext
 
-== message type "voice call" ==
+== message type "audio stream" ==
 
 == Literature ==
 * [http://www.runtux.com/files/download/skype.4.pdf ''Skype and the Flux-Capacitor''. Dr. Ralf Schlatterbeck. 2010]
