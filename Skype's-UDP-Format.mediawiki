@@ -19,7 +19,7 @@ which is a proprietary network protocol that is received as payload of UDP over 
 * payload forward
 * payload resend
  0x3
-* unknown (user busy?)
+* NAT info
  0x5
 * crc error (NAck)
  0x7
@@ -92,6 +92,11 @@ got    CRC: e5f3eb82
 
 === commands inside the payload ===
 ...
+
+== message type "NAT info" ==
+* 4 bytes original sender's external IP
+* 4 bytes unknown
+* -> like "CRC error", but only informational, no resend is requested
 
 == message type "crc error" ==
 * 4 bytes original sender's external IP
