@@ -1,5 +1,6 @@
+literature:
 * 212.72.49.141 (Buddy list) or
 * 195.215.8.141
 
-observed with a newer version:
+observed (with a newer version, 5....sth):
 * 157.55.130.165:33033
