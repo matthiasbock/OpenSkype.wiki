@@ -1,0 +1,11 @@
+== Literature ==
+* [http://www.sigcomm.org/ccr/papers/2007/October/1282427.1282386 ''Revealing Skype Traffic: when randomness plays with you''. Bonfiglio, Mellia, Meo, Rossi, Tofanelli. 2007.]
+* [http://www-stud.hs-fulda.org/~fdai2634/EB/Skype/Ehlert_SkypeSignature_2006.pdf ''Analysis and Signature of Skype VoIP Session Traffic''. Ehlert, Petgang. 2006]
+* [http://ieeexplore.ieee.org/xpl/freeabs_all.jsp?isnumber=4146653&arnumber=4146965&count=356&index=309&tag=1 ''An Analysis of the Skype Peer-to-Peer Internet Telephony Protocol''. Baset, Schulzrinne. 2006.]
+* [http://dl.acm.org/citation.cfm?id=1612311 ''A Real-Time Algorithm for Skype Traffic Detection and Classification''. Adami, Callegari, Giordano, Pagano, Pepe. 2009.]
+* [http://www.telematica.polito.it/mellia/papers/skype_compnet08.pdf ''Understanding Skype signaling''. Rossi. 2008]
+
+== Links ==
+* [http://skype-open-source.blogspot.de/]
+* [http://www.mjalali.com/blog/?p=10 ''Skype 101 - Skype Architecture - Work in Progress''. The Blog of M.Jalali. 2009.]
+* [http://en.wikipedia.org/wiki/Skype_security]
