@@ -4,6 +4,11 @@
 * [http://ieeexplore.ieee.org/xpl/freeabs_all.jsp?isnumber=4146653&arnumber=4146965&count=356&index=309&tag=1 ''An Analysis of the Skype Peer-to-Peer Internet Telephony Protocol''. Baset, Schulzrinne. 2006.]
 * [http://dl.acm.org/citation.cfm?id=1612311 ''A Real-Time Algorithm for Skype Traffic Detection and Classification''. Adami, Callegari, Giordano, Pagano, Pepe. 2009.]
 * [http://www.telematica.polito.it/mellia/papers/skype_compnet08.pdf ''Understanding Skype signaling''. Rossi. 2008]
+* [http://www.runtux.com/files/download/skype.4.pdf ''Skype and the Flux-Capacitor''. Dr. Ralf Schlatterbeck. 2010]
+* [http://www.blackhat.com/presentations/bh-europe-06/bh-eu-06-biondi/bh-eu-06-biondi-up.pdf ''Silver Needle in the Skype''. Philippe Biondi, Fabrice Desclaux. 2006.]
+ phil(at)secdev.org / philippe.biondi(at)eads.net
+ serpilliere(at)rstack.org / fabrice.desclaux(at)eads.net
+* ''Vanilla Skype''. [http://www.recon.cx/en/f/vskype-part1.pdf part 1], [http://www.recon.cx/en/f/vskype-part2.pdf part 2]. Fabrice Desclaux and Kostya Kortchinsky. June 2006.
 
 == Links ==
 * [http://skype-open-source.blogspot.de/]
