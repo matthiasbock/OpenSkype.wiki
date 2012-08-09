@@ -28,7 +28,7 @@ which is a proprietary network protocol that is received as payload of UDP over 
 * unknown
  0xf
 
-== message type "payload" ==
+== message type 0x2: PAYLOAD ==
 * 4 byte random initial value for the RC4 key
 * 4 byte Skype-CRC32 of the unencrypted data
 * remaining bytes: data
@@ -93,12 +93,12 @@ got    CRC: e5f3eb82
 === commands inside the payload ===
 ...
 
-== message type "NAT info" ==
+== message type 0x5: NAT INFO ==
 * 4 bytes original sender's external IP
 * 4 bytes unknown
 * -> like below, but only informational, no resend is requested
 
-== message type "NAT info + request to resend" ==
+== message type 0x7: NAT INFO + REQUEST TO RESEND ==
 * 4 bytes original sender's external IP
 * 4 bytes unknown
 ** these 4 bytes are always identical with 4 bytes in the following resend packet
@@ -109,16 +109,12 @@ got    CRC: e5f3eb82
 ** a "difference" key ?
 ** just random stuff to confuse
 
-== message type "resend" ==
+== message type 0x3: RESEND ==
 * 1 byte probably resend number (usually 0x01)?
 * 4 bytes error code? see above: message type "crc error"??
 * 4 bytes (fresh) RC4 seed??
 ** why do we need two 4-byte fields now (only one in the original packet) ?
 * 4 bytes Skype-CRC of the plaintext
 
-== message type "audio stream" ==
-
-== Literature ==
-* [http://www.runtux.com/files/download/skype.4.pdf ''Skype and the Flux-Capacitor''. Dr. Ralf Schlatterbeck. 2010]
-* [http://www.blackhat.com/presentations/bh-europe-06/bh-eu-06-biondi/bh-eu-06-biondi-up.pdf ''Silver Needle in the Skype''. Philippe Biondi, Fabrice Desclaux. 2006.]
-* ''Vanilla Skype''. [http://www.recon.cx/en/f/vskype-part1.pdf part 1], [http://www.recon.cx/en/f/vskype-part2.pdf part 2]. Fabrice Desclaux and Kostya Kortchinsky. June 2006.
+== message type 0xD: AUDIO STREAM ==
+...
