@@ -1,8 +1,26 @@
 == VoIP ==
-* [[NAT]]
-* [[STUN]]
-* [[Codecs]]
-* [[Encryption]]
+Voice'n'Video-over-IP is a term describing the communication of people across the internet,
+using software clients, which capture audio and video on two or more endpoints
+and transmitting the captured information to the other endpoint(s) of a conversation,
+where the information is reassembled and played back,
+thereby establishing a (video)telephony conference call between the two or more persons.
+
+The captured audio and video signals are packed using [[Codecs]],
+which can be [[Encryption|encrypted]],
+to avoid third parties listening in transit.
+
+On the connection level, a conference must be negotiated before it can be established.
+The standard protocol for this procedure is Session Initiation Protocol (SIP).
+The standard protocol for signal streaming is Real Time Protocol (RTP).
+
+To successfully establish a call,
+both sides (nodes) need to have access into internet as well as open ports listening on the internet.
+While the first is usually provided,
+open ports listening on the LAN are usually not open to the internet.
+This needs to be configured,
+either automatically or manually via [[NAT|Native Address Translation (NAT)]].
+
+A LAN client can find out it's external ip address and port via [[STUN]].
 
 == Network ==
 * [[Nodes]]
