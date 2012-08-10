@@ -2,7 +2,8 @@ Communication from one Skype client to another can occur via Skype UDP,
 which is a proprietary network protocol that is received as payload of UDP over IP.
 
 == Start of Message (SoM) ==
-* 20 bit message topic id
+* 16 bit topic id
+* 4 bit packet id
 * 4 bit message type
 
 == Message topic ==
