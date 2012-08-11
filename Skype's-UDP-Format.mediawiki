@@ -3,7 +3,7 @@ which is a proprietary network protocol that is received as payload of UDP over 
 
 == Start of Message (SoM) ==
 * 16 bit topic id
-* 4 bit packet id
+* 4 bit topic's packet id
 * 4 bit message type
 
 == Message topic ==
