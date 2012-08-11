@@ -108,7 +108,8 @@ got    CRC: e5f3eb82
 ** a new seed for the resend ?
 ** a salt ?
 ** a "difference" key ?
-** just random stuff to confuse
+** just random stuff to confuse?
+** ''one of the public IPs of the Skype network?'' (Vanilla Skype)
 
 == message type 0x3: RESEND ==
 * 1 byte probably resend number (usually 0x01)?
