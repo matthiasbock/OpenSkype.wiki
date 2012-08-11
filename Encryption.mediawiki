@@ -22,3 +22,6 @@ so at least one of these points is not given.
  use AES-256 on top of RC4. It all is quite complicated, but we’ve mastered
  it all. If you want to know more, come to Berlin for 27C3 to hear all the
  juicy details on how to use this function to decrypt Skype traffic.
+
+== [[References|Vanilla Skype]] ==
+<img src="https://raw.github.com/matthiasbock/OpenSkype/master/img/keys.jpg"/>
