@@ -1,20 +1,25 @@
 Communication from one Skype client to another can occur via Skype UDP,
-which is a proprietary network protocol that is received as payload of UDP over IP.
+which is a undisclosed, proprietary network protocol that is received as payload of UDP over IP.
+
+== Recognition ==
+There is no "magic byte", which allows recognizing UDP packets as SkypeUDP before deobfuscation.
+For payload recognition, you need to assume, that packets are SkypeUDP, deobfuscate, and check, if the packet's CRC matches the deobfuscated content, then you know, that it is Skype talking.
+
+For other message types, like CRC error, the corresponding message type bits taken together with the expected content length should also work out.
 
 == Start of Message (SoM) ==
-* 16 bit topic id
-* 4 bit topic's packet id
+* 16 bit object id
+* 4 bit some kind of packet sub-id or message flag(s)
 * 4 bit message type
 
 == Messages' object IDs ==
 * every node has an internal object dictionary, where objects are stored and accessible by their 2 byte ID
-* every request contains an object ID
-* if an answear is expected, the internal ID counter skips one position (+2), which will be claimed by the answear
-* supernodes increment the topic counter by +0x10
-* the ids inbetween leave space for further negotiation on a topic, e.g. crc error response has an increment of +0x05 or +0x06, the corresponding resend is +0x01 or +0x02 (-0x04 or -0x05 relative to the error message)
+* every PAYLOAD contains an object ID, so the actual payload is an object
+* if an answear is expected, the internal counter skips one position (+2) after sending a REQUEST PAYLOAD
+** the skipped ID will be claimed by the ANSWEAR PAYLOAD
 
 == Possible message types ==
-* payload (Ack)
+* payload (sometimes called Ack by other authors)
  0x2
 * payload fragment
 * payload forward
@@ -36,30 +41,32 @@ which is a proprietary network protocol that is received as payload of UDP over 
 
 === payload obfuscation ===
 The payload is obfuscated using RC4 (bitwise XOR).
-It's not an encryption actually, but "security by obscurity",
-since the key is derived from packet parameters:
+It's not an encryption actually, but [http://en.wikipedia.org/wiki/Security_through_obscurity ''security through obscurity''],
+since the decryption key is derived from packet parameters:
 * (external) source IP
-* (external) destination IP
-* the SoM's object id
-So the purpose of this is just obfuscation to complicate understanding of the protocol, not security.
+* (final) destination's IP
+* the current object id
+So the purpose of this is just obfuscation to complicate the understanding of the protocol
+and brings no security.
 
- seed = skype_crc (''.join (reversed (src)))
- seed = skype_crc (''.join (reversed (dst)), seed)
- seed = skype_crc (''.join (reversed (skid)), seed)
- seed = skype_crc ('\0\0', seed)
+ hash = skype_crc (''.join (reversed (src)))
+ hash = skype_crc (''.join (reversed (dst)), hash)
+ hash = skype_crc (''.join (reversed (object_id)), hash)
+ hash = skype_crc ('\0\0', hash)
 
 === How is the RC4 key derived (expanded) from the seed ? ===
-* the RC4 initial value (4 bytes) and the seed (4 bytes) are taken
-* and magically transformed into a 80 bytes key, so to say - using a [http://en.wikipedia.org/wiki/DeLorean_time_machine Flux Capacitor] ;-)
+* the packet's initial value (4 bytes) and the packet's hash (4 bytes) are XOR'ed to obtain a (final) seed
+* which is magically transformed into a 80 bytes key, so to say - using a [http://en.wikipedia.org/wiki/DeLorean_time_machine Flux Capacitor] ;-)
+* this 80-bytes key is used both for obfuscation and de-obfuscation
 
- seed = (seed ^ iv) & 0xFFFFFFFF
- self.rc4 = RC4_Context ()
- Skype_RC4_Expand_IV (seed, self.rc4)
+ seed = hash ^ iv
+ rc4 = RC4_Context ()
+ Skype_RC4_Expand_IV (seed, rc4)
 
-* the 80-bytes key is used for obfuscation and de-obfuscation
 * O'Neil presented an algorithm for expansion of the key
 ** [https://github.com/matthiasbock/OpenSkype/blob/master/skype_rc4.c skype_rc4.c]
-* Schlatterbeck provided a Python binding for it
+** obviously this C program has been created after studying the Skype binary's assembler code
+* Schlatterbeck provided a Python binding for O'Neil's code
 ** [https://github.com/matthiasbock/OpenSkype/blob/master/FluxCapacitor.py FluxCapacitor.py]
 ** in order to use it, you need to compile O'Neil's algorithm
  make
