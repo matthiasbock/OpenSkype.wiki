@@ -6,10 +6,10 @@ which is a proprietary network protocol that is received as payload of UDP over 
 * 4 bit topic's packet id
 * 4 bit message type
 
-== Message topic ==
-* every node has an internal topic counter
-* every request gets it's own topic id
-* clients increment the topic counter by +0x20
+== Messages' object IDs ==
+* every node has an internal object dictionary, where objects are stored and accessible by their 2 byte ID
+* every request contains an object ID
+* if an answear is expected, the internal ID counter skips one position (+2), which will be claimed by the answear
 * supernodes increment the topic counter by +0x10
 * the ids inbetween leave space for further negotiation on a topic, e.g. crc error response has an increment of +0x05 or +0x06, the corresponding resend is +0x01 or +0x02 (-0x04 or -0x05 relative to the error message)
 
@@ -20,26 +20,27 @@ which is a proprietary network protocol that is received as payload of UDP over 
 * payload forward
 * payload resend
  0x3
-* NAT info
+* CRC error
  0x5
-* NAT info + request to resend ("crc error")
+* CRC error + request to resend
  0x7
 * audio stream
  0xd
-* unknown
+* unknown; FRAGMENT ?
  0xf
 
-== message type 0x2: PAYLOAD ==
+== message type 0x2: RC4-OBFUSCATED PAYLOAD ==
 * 4 byte random initial value for the RC4 key
 * 4 byte Skype-CRC32 of the unencrypted data
 * remaining bytes: data
 
 === payload obfuscation ===
-Data is obfuscated using RC4 (bitwise XOR).
-It can not be named an encryption, since the key seed is derived from packet parameters:
+The payload is obfuscated using RC4 (bitwise XOR).
+It's not an encryption actually, but "security by obscurity",
+since the key is derived from packet parameters:
 * (external) source IP
 * (external) destination IP
-* the SoM's topic number
+* the SoM's object id
 So the purpose of this is just obfuscation to complicate understanding of the protocol, not security.
 
  seed = skype_crc (''.join (reversed (src)))
@@ -87,36 +88,41 @@ got    CRC: e5f3eb82
 </pre>
 
 === Skype-CRC32 ===
-* a little different from CRC32
-* see [http://blog.runtux.com/2010/10/06/176/]
-* also implemented by Schlatterbeck in [https://github.com/matthiasbock/OpenSkype/blob/master/FluxCapacitor.py FluxCapacitor.py]
+* a little different from "standard" CRC32:
+** see [http://blog.runtux.com/2010/10/06/176/]
+** also implemented by Schlatterbeck in [https://github.com/matthiasbock/OpenSkype/blob/master/FluxCapacitor.py FluxCapacitor.py]
+* XOR the seed with 0xFFFFFFFF before crc'ing, then again XOR the resulting CRC with 0xFFFFFFFF
 
-=== commands inside the payload ===
+=== commands inside the payload (work in progress...) ===
+* Payload starts with 1 byte: byte length of object ?
+** strangely it does not always exactly match the actual payload length ...
+* followed by objects:
+** 1 byte: type of object
+** 1 byte: byte length of object
+** object data (which can again be objects ?)
 ...
 
-== message type 0x5: NAT INFO ==
+== message type 0x5: CRC ERROR ==
 * 4 bytes original sender's external IP
 * 4 bytes unknown
-* -> like below, but only informational, no resend is requested
+** see also 0x7
 
-== message type 0x7: NAT INFO + REQUEST TO RESEND ==
+== message type 0x7: CRC ERROR + REQUEST TO RESEND ==
 * 4 bytes original sender's external IP
-* 4 bytes unknown
+* 4 bytes initial value "seed"
 ** these 4 bytes are always identical with 4 bytes in the following resend packet
-** cannot be an expected CRC, since the CRC refers to the unencrypted content
-** some error code ? probably not, exactly 4 bytes... hints to a new initial value or sth.
-** a new seed for the resend ?
-** a salt ?
-** a "difference" key ?
-** just random stuff to confuse?
-** ''one of the public IPs of the Skype network?'' (Vanilla Skype)
+** not an IP address (Vanilla Skype is wrong there)
+** actually the first 2 bytes are the first 2 bytes of the RC4 seed, which decrypts the resend packet
+** the other 2 bytes are unknown
 
 == message type 0x3: RESEND ==
-* 1 byte probably resend number (usually 0x01)?
-* 4 bytes error code? see above: message type "crc error"??
-* 4 bytes (fresh) RC4 seed??
-** why do we need two 4-byte fields now (only one in the original packet) ?
-* 4 bytes Skype-CRC of the plaintext
+* 1 byte probably resend number (usually 0x01)
+* 4 bytes initial value seed (as specified by the REQUEST TO RESEND 0x7)
+* 4 bytes unknown
+* 4 bytes Skype-CRC32 of the deobfuscated payload, CRC identical with the original PAYLOAD's CRC
+** a RESEND contains a payload that is identical to the original packet
+* variable payload
 
 == message type 0xD: AUDIO STREAM ==
-...
+* a stream of data
+* data is encrypted, see also [[Encryption]]
