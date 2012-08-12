@@ -25,3 +25,18 @@ so at least one of these points is not given.
 
 == [[References|Vanilla Skype]] ==
 <img src="https://raw.github.com/matthiasbock/OpenSkype/master/img/keys.jpg"/>
+
+== RSA private/public key pairs ==
+* every node (client) has it's own private key
+* the corresponding public key is distributed across the network to enable encrypted conversation with this node (?)
+* the public key needs to be signed by Skype CA (to prevent MITM attacks)
+
+== AES-256 Audio/Video stream encryption ==
+* conversations are encrypted using a 256-bit AES symmetric key
+** both sides use the same for encryption during one conversation
+* the key is negotiated shortly before a conversation, by encrypted packet exchange:
+** each side computes a 128-bit nonce
+** repeats it to 1024-bit (8x)
+** encrypts it using the other side's public RSA key and sends it
+** the RSA key must be signed by Skype CA
+** this way both sides have a 128-bit nonce of their own and one from the other side, which enables 256-bit AES (a rather weak encryption, but at least there is some)
