@@ -19,19 +19,18 @@ For other message types, like CRC error, the corresponding message type bits tak
 ** the skipped ID will be claimed by the ANSWEAR PAYLOAD
 
 == Possible message types ==
-* payload (sometimes called Ack by other authors)
+* payload (called "Ack" by other authors)
  0x2
-* payload fragment
 * payload forward
 * payload resend
  0x3
 * CRC error
  0x5
-* CRC error + request to resend
+* CRC error + request to resend (called "NAck" by other authors)
  0x7
 * audio stream
  0xd
-* unknown; FRAGMENT ?
+* payload fragment
  0xf
 
 == message type 0x2: RC4-OBFUSCATED PAYLOAD ==
@@ -133,3 +132,17 @@ got    CRC: e5f3eb82
 == message type 0xD: AUDIO STREAM ==
 * a stream of data
 * data is encrypted, see also [[Encryption]]
+
+== message type 0xF: FRAGMENT ==
+PAYLOADs > 1340 or so are split in fragments.
+Fragment payload is obfuscated (iv+crc, as in PAYLOADs).
+Each fragment must be deobfuscated individually (independent of the other fragment packets).
+Concatenation of deobfuscated fragments constitutes a SkypeObject (just like PAYLOADs do).
+
+* 2 bytes: in reply to your REQUEST PAYLOAD object id
+* 4 bits: flags: 0x00=more fragments to come, 0x80=this is the last fragment
+* 4 bits: fragment number: 0x00...until flags==0x80
+* 1 byte "magic", which is always 0x02
+* 4 bytes: initial value for deobfuscation of the current fragment packet's payload
+* 4 bytes: Skype-CRC32 of the deobfuscated current fragment packet's payload
+* payload
