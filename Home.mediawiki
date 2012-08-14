@@ -1,5 +1,5 @@
 == Legal ==
-"skype" is a trademark, see also: [http://register.dpma.de/DPMAregister/marke/registerHABM?AKZ=004546248&CURSOR=4 DPMA]
+"skype" is a trademark, see also: [http://register.dpma.de/DPMAregister/marke/registerHABM?AKZ=004546248&CURSOR=4 DPMA].
 
 With this project, we are not infringing this trademark,
 since we are not creating a program, that could be confused with "skype".

@@ -1,16 +1,22 @@
-== Literature ==
-* [http://www.sigcomm.org/ccr/papers/2007/October/1282427.1282386 ''Revealing Skype Traffic: when randomness plays with you''. Bonfiglio, Mellia, Meo, Rossi, Tofanelli. 2007.]
-* [http://www-stud.hs-fulda.org/~fdai2634/EB/Skype/Ehlert_SkypeSignature_2006.pdf ''Analysis and Signature of Skype VoIP Session Traffic''. Ehlert, Petgang. 2006]
-* [http://ieeexplore.ieee.org/xpl/freeabs_all.jsp?isnumber=4146653&arnumber=4146965&count=356&index=309&tag=1 ''An Analysis of the Skype Peer-to-Peer Internet Telephony Protocol''. Baset, Schulzrinne. 2006.]
-* [http://dl.acm.org/citation.cfm?id=1612311 ''A Real-Time Algorithm for Skype Traffic Detection and Classification''. Adami, Callegari, Giordano, Pagano, Pepe. 2009.]
-* [http://www.telematica.polito.it/mellia/papers/skype_compnet08.pdf ''Understanding Skype signaling''. Rossi. 2008]
+== Primary interesting literature ==
 * [http://www.runtux.com/files/download/skype.4.pdf ''Skype and the Flux-Capacitor''. Dr. Ralf Schlatterbeck. 2010]
+ Dr. Ralf Schlatterbeck: office at runtux.com
 * [http://www.blackhat.com/presentations/bh-europe-06/bh-eu-06-biondi/bh-eu-06-biondi-up.pdf ''Silver Needle in the Skype''. Philippe Biondi, Fabrice Desclaux. 2006.]
- phil(at)secdev.org / philippe.biondi(at)eads.net
- serpilliere(at)rstack.org / fabrice.desclaux(at)eads.net
+ Philippe Biondi: phil at secdev.org / philippe.biondi at eads.net
+ Fabrice Desclaux: serpilliere at rstack.org / fabrice.desclaux at eads.net
 * ''Vanilla Skype''. [http://www.recon.cx/en/f/vskype-part1.pdf part 1], [http://www.recon.cx/en/f/vskype-part2.pdf part 2]. Fabrice Desclaux and Kostya Kortchinsky. June 2006.
+ Fabrice Desclaux: serpilliere at rstack.org / fabrice.desclaux at eads.net
+ Kostya Kortchinsky
 
-== Links ==
+== Most useful links ==
 * [http://skype-open-source.blogspot.de/]
 * [http://www.mjalali.com/blog/?p=10 ''Skype 101 - Skype Architecture - Work in Progress''. The Blog of M.Jalali. 2009.]
 * [http://en.wikipedia.org/wiki/Skype_security]
+
+== Other publications ==
+* [http://dl.acm.org/citation.cfm?id=1612311 ''A Real-Time Algorithm for Skype Traffic Detection and Classification''. Adami, Callegari, Giordano, Pagano, Pepe. 2009.]
+* [http://www.telematica.polito.it/mellia/papers/skype_compnet08.pdf ''Understanding Skype signaling''. Rossi. 2008.]
+* [http://www.sigcomm.org/ccr/papers/2007/October/1282427.1282386 ''Revealing Skype Traffic: when randomness plays with you''. Bonfiglio, Mellia, Meo, Rossi, Tofanelli. 2007.]
+* [http://www-stud.hs-fulda.org/~fdai2634/EB/Skype/Ehlert_SkypeSignature_2006.pdf ''Analysis and Signature of Skype VoIP Session Traffic''. Ehlert, Petgang. 2006.]
+* [http://ieeexplore.ieee.org/xpl/freeabs_all.jsp?isnumber=4146653&arnumber=4146965&count=356&index=309&tag=1 ''An Analysis of the Skype Peer-to-Peer Internet Telephony Protocol''. Baset, Schulzrinne. 2006.]
+
