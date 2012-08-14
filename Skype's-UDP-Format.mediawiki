@@ -1,52 +1,45 @@
-Communication from one Skype client to another can occur via Skype UDP,
-which is a undisclosed, proprietary network protocol that is received as payload of UDP over IP.
+Communication from one Skype client to another can occur via SkypeUDP,
+which is an undisclosed, proprietary network protocol that is received as payload of UDP over IP.
 
-== Recognition ==
-There is no "magic byte", which allows recognizing UDP packets as SkypeUDP before deobfuscation.
-For payload recognition, you need to assume, that packets are SkypeUDP, deobfuscate, and check, if the packet's CRC matches the deobfuscated content, then you know, that it is Skype talking.
-
-For other message types, like CRC error, the corresponding message type bits taken together with the expected content length should also work out.
+All SkypeUDP traffic starts with a header ("Start-of-Message", see below),
+followed by content.
+Almost all content is obfuscated.
+Calls are encrypted.
 
 == Start of Message (SoM) ==
 * 16 bit object id
 * 4 bit some kind of packet sub-id or message flag(s)
 * 4 bit message type
 
-== Messages' object IDs ==
-* every node has an internal object dictionary, where objects are stored and accessible by their 2 byte ID
-* every PAYLOAD contains an object ID, so the actual payload is an object
-* if an answear is expected, the internal counter skips one position (+2) after sending a REQUEST PAYLOAD
-** the skipped ID will be claimed by the ANSWEAR PAYLOAD
-
 == Possible message types ==
 * payload (called "Ack" by other authors)
- 0x2
+ 0x2 = b0010
 * payload forward
 * payload resend
- 0x3
+ 0x3 = b0011
 * CRC error
- 0x5
+ 0x5 = b0101
 * CRC error + request to resend (called "NAck" by other authors)
- 0x7
+ 0x7 = b0111
 * audio stream
- 0xd
+ 0xd = b1101
 * payload fragment
- 0xf
+ 0xf = b1111
 
-== message type 0x2: RC4-OBFUSCATED PAYLOAD ==
-* 4 byte random initial value for the RC4 key
-* 4 byte Skype-CRC32 of the unencrypted data
-* remaining bytes: data
+== message type 0x2: PAYLOAD ==
+* 4 byte random initial value (for the RC4 key)
+* 4 byte Skype-CRC32 (of the deobfuscated data)
+* remaining bytes: obfuscated data
 
-=== payload obfuscation ===
-The payload is obfuscated using RC4 (bitwise XOR).
-It's not an encryption actually, but [http://en.wikipedia.org/wiki/Security_through_obscurity ''security through obscurity''],
+=== RC4 obfuscation ===
+Data is obfuscated using RC4 (bitwise XOR).
+It's not an encryption actually, only [http://en.wikipedia.org/wiki/Security_through_obscurity ''security through obscurity''],
 since the decryption key is derived from packet parameters:
 * (external) source IP
 * (final) destination's IP
 * the current object id
-So the purpose of this is just obfuscation to complicate the understanding of the protocol
-and brings no security.
+* the packet's initial value
+So the purpose of this is just to complicate the understanding of the protocol and brings no security.
 
  hash = skype_crc (''.join (reversed (src)))
  hash = skype_crc (''.join (reversed (dst)), hash)
@@ -67,11 +60,11 @@ and brings no security.
 ** obviously this C program has been created after studying the Skype binary's assembler code
 * Schlatterbeck provided a Python binding for O'Neil's code
 ** [https://github.com/matthiasbock/OpenSkype/blob/master/FluxCapacitor.py FluxCapacitor.py]
-** in order to use it, you need to compile O'Neil's algorithm
+** in order to use it, you need to compile O'Neil's algorithm (gcc)
  make
-** and install a libpcap Python library
+* and install a libpcap Python library
  apt-get install python-libpcap
-** then run and admire how it works:
+* then run and admire how it works:
  ./FluxCapacitor.py
 
 <pre>
@@ -99,14 +92,27 @@ got    CRC: e5f3eb82
 ** also implemented by Schlatterbeck in [https://github.com/matthiasbock/OpenSkype/blob/master/FluxCapacitor.py FluxCapacitor.py]
 * XOR the seed with 0xFFFFFFFF before crc'ing, then again XOR the resulting CRC with 0xFFFFFFFF
 
-=== commands inside the payload (work in progress...) ===
+=== SkypeObjects ===
+* every node (client) has an internal object dictionary, where data is stored and accessible via a 2 byte ID
+* every PAYLOAD header contains an object ID
+* if an answear is expected, the internal counter skips one position (+2)
+** the skipped ID will be claimed by the ANSWEAR PAYLOAD
+
 * Payload starts with 1 byte: byte length of object ?
-** strangely it does not always exactly match the actual payload length ...
+** strangely it is mostly shorter than the actual payload length, so not all following bytes are included in counting
 * followed by objects:
 ** 1 byte: type of object
 ** 1 byte: byte length of object
 ** object data (which can again be objects ?)
 ...
+
+== message type 0x3: RESEND ==
+* 1 byte probably resend number (usually 0x01)
+* 4 bytes initial value seed (as specified by the REQUEST TO RESEND 0x7)
+* 4 bytes unknown
+* 4 bytes Skype-CRC32 of the deobfuscated payload, CRC identical with the original PAYLOAD's CRC
+** a RESEND contains a payload that is identical to the original packet
+* variable payload
 
 == message type 0x5: CRC ERROR ==
 * 4 bytes original sender's external IP
@@ -120,14 +126,6 @@ got    CRC: e5f3eb82
 ** not an IP address (Vanilla Skype is wrong there)
 ** actually the first 2 bytes are the first 2 bytes of the RC4 seed, which decrypts the resend packet
 ** the other 2 bytes are unknown
-
-== message type 0x3: RESEND ==
-* 1 byte probably resend number (usually 0x01)
-* 4 bytes initial value seed (as specified by the REQUEST TO RESEND 0x7)
-* 4 bytes unknown
-* 4 bytes Skype-CRC32 of the deobfuscated payload, CRC identical with the original PAYLOAD's CRC
-** a RESEND contains a payload that is identical to the original packet
-* variable payload
 
 == message type 0xD: AUDIO STREAM ==
 * a stream of data
@@ -146,3 +144,4 @@ Concatenation of deobfuscated fragments constitutes a SkypeObject (just like PAY
 * 4 bytes: initial value for deobfuscation of the current fragment packet's payload
 * 4 bytes: Skype-CRC32 of the deobfuscated current fragment packet's payload
 * payload
+
