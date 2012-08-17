@@ -1,17 +1,3 @@
-== Legal ==
-"skype" is a trademark, see also: [http://register.dpma.de/DPMAregister/marke/registerHABM?AKZ=004546248&CURSOR=4 DPMA].
-
-With this project, we are not infringing this trademark,
-since we are not creating a program, that could be confused with "skype".
-With the project name "OpenSkype" we are expressing,
-that we are "opening up" the Skype client and take a look "under the hood",
-because this is necessary to allow other VoIP clients,
-like Ekiga or Linphone to interoperate with (make a call to) a Skype client.
-
-We are not infringing any copyrights within this project,
-since we are not providing programs or sources for download,
-if we do not have the permission to do so.
-
 == VoIP technology ==
 * [[Codecs]]
 * [[Encryption]]
@@ -41,3 +27,5 @@ if we do not have the permission to do so.
 * [[MSN]]
 
 == [[References]] ==
+
+== [[Legal]] ==
