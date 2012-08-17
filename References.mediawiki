@@ -7,6 +7,7 @@
 * ''Vanilla Skype''. [http://www.recon.cx/en/f/vskype-part1.pdf part 1], [http://www.recon.cx/en/f/vskype-part2.pdf part 2]. Fabrice Desclaux and Kostya Kortchinsky. June 2006.
  Fabrice Desclaux: serpilliere at rstack.org / fabrice.desclaux at eads.net
  Kostya Kortchinsky
+* PDFs can also be found here: [https://github.com/matthiasbock/OpenSkype/tree/master/references Code/references]
 
 == Most useful links ==
 * [http://skype-open-source.blogspot.de/]
