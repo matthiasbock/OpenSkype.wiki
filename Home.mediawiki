@@ -17,6 +17,8 @@
 * [[Pricelist]]
 
 == Network traffic ==
+Traffic analysis is possible using [[Wireshark]] ([http://wireshark.org]).
+
 * [[Skype's UDP Format]]
 * TCP Supernode Handshake
 * TCP Authentication
