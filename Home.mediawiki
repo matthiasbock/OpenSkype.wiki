@@ -28,6 +28,8 @@ Traffic analysis is possible using [[Wireshark]] ([http://wireshark.org]).
 * [[Google]]
 * [[MSN]]
 
-== [[References]] ==
+== References ==
+* see [[References]]
 
-== [[Legal]] ==
+== Legal ==
+* see [[Legal]]
